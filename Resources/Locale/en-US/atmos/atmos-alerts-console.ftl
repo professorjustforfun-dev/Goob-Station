@@ -23,9 +23,9 @@ atmos-alerts-window-total-mol-value = {$value} mol
 atmos-alerts-window-pressure-label = Pressure
 atmos-alerts-window-pressure-value = {$value} kPa
 atmos-alerts-window-oxygenation-label = Oxygenation
-atmos-alerts-window-oxygenation-value = {$value}% 
+atmos-alerts-window-oxygenation-value = {$value}%
 atmos-alerts-window-other-gases-label = Other present gases
-atmos-alerts-window-other-gases-value = {$shorthand} ({$value}%) 
+atmos-alerts-window-other-gases-value = {$shorthand} ({$value}%)
 atmos-alerts-window-other-gases-value-nil = None
 atmos-alerts-window-silence-alerts = Silence alerts from this alarm
 
@@ -43,3 +43,11 @@ atmos-alerts-window-toggle-overlays = Toggle alarm display
 
 atmos-alerts-window-flavor-left = Contact an atmospheric technician for assistance
 atmos-alerts-window-flavor-right = v1.8
+
+# Cartridge localization
+atmospheric-alerts-program-name = Atmospheric Alerts
+atmospheric-alerts-cartridge-title = Atmospheric Alerts Monitor
+atmospheric-alerts-cartridge-status-ready = Ready
+atmospheric-alerts-cartridge-tab-all = Alerts ({$count})
+atmospheric-alerts-cartridge-tab-air = Air Alarms ({$count})
+atmospheric-alerts-cartridge-tab-fire = Fire Alarms ({$count})

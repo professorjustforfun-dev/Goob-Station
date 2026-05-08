@@ -15,7 +15,7 @@ atmos-alerts-window-pressure-value = {$value} кПа
 atmos-alerts-window-oxygenation-label = Оксигенація
 atmos-alerts-window-oxygenation-value = {$value}%
 atmos-alerts-window-other-gases-label = Інші присутні гази
-atmos-alerts-window-other-gases-value = {$shorthand} ({$value}%) 
+atmos-alerts-window-other-gases-value = {$shorthand} ({$value}%)
 atmos-alerts-window-other-gases-value-nil = Немає
 atmos-alerts-window-silence-alerts = Приглушення сповіщень від цієї тривоги
 
@@ -36,3 +36,11 @@ atmos-alerts-window-flavor-right = v1.8
 atmos-alerts-window-invalid-value = Н/Д
 atmos-alerts-window-total-mol-label = Загальна кількість моль
 atmos-alerts-window-total-mol-value = {$value} моль
+
+# Cartridge localization
+atmospheric-alerts-program-name = Атмосферні сповіщення
+atmospheric-alerts-cartridge-title = Монітор атмосферних сповіщень
+atmospheric-alerts-cartridge-status-ready = Готово
+atmospheric-alerts-cartridge-tab-all = Сповіщення ({$count})
+atmospheric-alerts-cartridge-tab-air = Повітряна сигналізація ({$count})
+atmospheric-alerts-cartridge-tab-fire = Пожежна сигналізація ({$count})

@@ -1,0 +1,68 @@
+<!--
+SPDX-FileCopyrightText: 2025 Your_Name
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<BoxContainer xmlns="https://spacestation14.io"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+              Orientation="Vertical"
+              HorizontalExpand="True"
+              VerticalExpand="True"
+              Margin="5">
+
+    <!-- Title -->
+    <Label Text="{Loc 'atmospheric-alerts-cartridge-title'}"
+           StyleClasses="LabelHeadingBig"
+           Margin="0 0 0 10"/>
+
+    <!-- Station info -->
+    <RichTextLabel Name="StationName"
+                   HorizontalAlignment="Center"
+                   Margin="0 0 0 10"/>
+
+    <!-- Alert tabs -->
+    <TabContainer Name="AlertTabContainer"
+                  VerticalExpand="True"
+                  HorizontalExpand="True"
+                  Margin="0 5 0 0">
+
+        <!-- All alerts tab -->
+        <ScrollContainer HorizontalExpand="True"
+                         Margin="8 8 8 8">
+            <BoxContainer Name="AllAlertsContainer"
+                          Orientation="Vertical"
+                          VerticalExpand="True"
+                          HorizontalExpand="True"
+                          Margin="0 0 0 10"/>
+        </ScrollContainer>
+
+        <!-- Air alarms tab -->
+        <ScrollContainer HorizontalExpand="True"
+                         Margin="8 8 8 8">
+            <BoxContainer Name="AirAlarmsContainer"
+                          Orientation="Vertical"
+                          VerticalExpand="True"
+                          HorizontalExpand="True"
+                          Margin="0 0 0 10"/>
+        </ScrollContainer>
+
+        <!-- Fire alarms tab -->
+        <ScrollContainer HorizontalExpand="True"
+                         Margin="8 8 8 8">
+            <BoxContainer Name="FireAlarmsContainer"
+                          Orientation="Vertical"
+                          VerticalExpand="True"
+                          HorizontalExpand="True"
+                          Margin="0 0 0 10"/>
+        </ScrollContainer>
+    </TabContainer>
+
+    <!-- Status footer -->
+    <PanelContainer StyleClasses="LowDivider"/>
+    <Label Name="StatusLabel"
+           Text="{Loc 'atmospheric-alerts-cartridge-status-ready'}"
+           HorizontalAlignment="Center"
+           Margin="0 5 0 5"/>
+
+</BoxContainer>
