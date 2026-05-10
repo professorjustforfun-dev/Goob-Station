@@ -12,6 +12,7 @@ using Content.Shared.DeviceNetwork.Components;
 using Content.Shared.CartridgeLoader;
 using Content.Shared.CartridgeLoader.Cartridges;
 using Robust.Server.GameObjects;
+using Robust.Shared.Network;
 using System.Collections.Generic;
 
 namespace Content.Server.CartridgeLoader.Cartridges;
@@ -90,9 +91,30 @@ public sealed class AtmosphericAlertsCartridgeSystem : EntitySystem
                 fireAlarms.Add(entry);
         }
 
-        // Get station name
+        // Resolve the map entity from the loader's current location.
+        EntityUid? mapEntity = null;
+        if (TryComp<TransformComponent>(loader, out var loaderXform))
+        {
+            mapEntity = loaderXform.GridUid ?? loaderXform.MapUid;
+
+            var currentParent = loaderXform.ParentUid;
+            while (mapEntity == null && currentParent != EntityUid.Invalid)
+            {
+                if (!TryComp<TransformComponent>(currentParent, out var parentXform))
+                    break;
+
+                mapEntity = parentXform.GridUid ?? parentXform.MapUid;
+                currentParent = parentXform.ParentUid;
+            }
+        }
+
+        // Get station name from the resolved map entity if possible.
         var stationName = "Unknown";
-        if (TryComp<MetaDataComponent>(loader, out var metadata))
+        if (mapEntity != null && TryComp<MetaDataComponent>(mapEntity.Value, out var stationMetaData))
+        {
+            stationName = stationMetaData.EntityName;
+        }
+        else if (TryComp<MetaDataComponent>(loader, out var metadata))
         {
             stationName = metadata.EntityName;
         }
@@ -101,6 +123,7 @@ public sealed class AtmosphericAlertsCartridgeSystem : EntitySystem
         var state = new AtmosphericAlertsCartridgeState(
             airAlarms.ToArray(),
             fireAlarms.ToArray(),
+            mapEntity == null ? null : GetNetEntity(mapEntity.Value),
             stationName);
 
         // Send state to UI via CartridgeLoader UiKey

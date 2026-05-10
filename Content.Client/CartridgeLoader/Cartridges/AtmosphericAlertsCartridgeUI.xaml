@@ -6,63 +6,110 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <BoxContainer xmlns="https://spacestation14.io"
               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
               xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+              xmlns:ui="clr-namespace:Content.Client.Pinpointer.UI"
               Orientation="Vertical"
               HorizontalExpand="True"
               VerticalExpand="True"
               Margin="5">
 
-    <!-- Title -->
-    <Label Text="{Loc 'atmospheric-alerts-cartridge-title'}"
-           StyleClasses="LabelHeadingBig"
-           Margin="0 0 0 10"/>
+       <!-- Title -->
+       <Label Text="{Loc 'atmospheric-alerts-cartridge-title'}"
+              StyleClasses="LabelHeadingBig"
+              Margin="0 0 0 10"/>
 
-    <!-- Station info -->
-    <RichTextLabel Name="StationName"
-                   HorizontalAlignment="Center"
-                   Margin="0 0 0 10"/>
+       <!-- Station info -->
+       <RichTextLabel Name="StationName"
+                      HorizontalAlignment="Center"
+                      Margin="0 0 0 10"/>
 
-    <!-- Alert tabs -->
-    <TabContainer Name="AlertTabContainer"
-                  VerticalExpand="True"
-                  HorizontalExpand="True"
-                  Margin="0 5 0 0">
+       <BoxContainer Orientation="Horizontal"
+                     VerticalExpand="True"
+                     HorizontalExpand="True">
 
-        <!-- All alerts tab -->
-        <ScrollContainer HorizontalExpand="True"
-                         Margin="8 8 8 8">
-            <BoxContainer Name="AllAlertsContainer"
-                          Orientation="Vertical"
-                          VerticalExpand="True"
-                          HorizontalExpand="True"
-                          Margin="0 0 0 10"/>
-        </ScrollContainer>
+              <!-- Nav map -->
+              <BoxContainer Orientation="Vertical"
+                            VerticalExpand="True"
+                            HorizontalExpand="True">
+                     <ui:NavMapControl Name="NavMap"
+                                       Margin="5 5"
+                                       VerticalExpand="True"
+                                       HorizontalExpand="True"/>
 
-        <!-- Air alarms tab -->
-        <ScrollContainer HorizontalExpand="True"
-                         Margin="8 8 8 8">
-            <BoxContainer Name="AirAlarmsContainer"
-                          Orientation="Vertical"
-                          VerticalExpand="True"
-                          HorizontalExpand="True"
-                          Margin="0 0 0 10"/>
-        </ScrollContainer>
+                     <BoxContainer Orientation="Horizontal"
+                                   Margin="0 10 0 10">
+                            <Label Text="{Loc 'atmos-alerts-window-label-alert-types'}"
+                                   Margin="20 0 5 0"/>
+                            <TextureRect Stretch="KeepAspectCentered"
+                                         TexturePath="/Textures/Interface/NavMap/beveled_circle.png"
+                                         Modulate="#5A5A5A"
+                                         SetSize="16 16"
+                                         Margin="20 0 5 0"/>
+                            <Label Text="{Loc 'atmos-alerts-window-invalid-state'}"/>
+                            <TextureRect Stretch="KeepAspectCentered"
+                                         TexturePath="/Textures/Interface/NavMap/beveled_circle.png"
+                                         Modulate="#32cd32"
+                                         SetSize="16 16"
+                                         Margin="20 0 5 0"/>
+                            <Label Text="{Loc 'atmos-alerts-window-normal-state'}"/>
+                            <TextureRect Stretch="KeepAspectCentered"
+                                         TexturePath="/Textures/Interface/NavMap/beveled_triangle.png"
+                                         SetSize="16 16"
+                                         Modulate="#ffb648"
+                                         Margin="20 0 5 0"/>
+                            <Label Text="{Loc 'atmos-alerts-window-warning-state'}"/>
+                            <TextureRect Stretch="KeepAspectCentered"
+                                         TexturePath="/Textures/Interface/NavMap/beveled_square.png"
+                                         SetSize="16 16"
+                                         Modulate="#ff4343"
+                                         Margin="20 0 5 0"/>
+                            <Label Text="{Loc 'atmos-alerts-window-danger-state'}"/>
+                     </BoxContainer>
+              </BoxContainer>
 
-        <!-- Fire alarms tab -->
-        <ScrollContainer HorizontalExpand="True"
-                         Margin="8 8 8 8">
-            <BoxContainer Name="FireAlarmsContainer"
-                          Orientation="Vertical"
-                          VerticalExpand="True"
-                          HorizontalExpand="True"
-                          Margin="0 0 0 10"/>
-        </ScrollContainer>
-    </TabContainer>
+              <!-- Alert tabs -->
+              <TabContainer Name="AlertTabContainer"
+                            VerticalExpand="True"
+                            HorizontalExpand="True"
+                            Margin="10 0 0 0"
+                            SetWidth="420">
 
-    <!-- Status footer -->
-    <PanelContainer StyleClasses="LowDivider"/>
-    <Label Name="StatusLabel"
-           Text="{Loc 'atmospheric-alerts-cartridge-status-ready'}"
-           HorizontalAlignment="Center"
-           Margin="0 5 0 5"/>
+                     <!-- All alerts tab -->
+                     <ScrollContainer HorizontalExpand="True"
+                                      Margin="8 8 8 8">
+                            <BoxContainer Name="AllAlertsContainer"
+                                          Orientation="Vertical"
+                                          VerticalExpand="True"
+                                          HorizontalExpand="True"
+                                          Margin="0 0 0 10"/>
+                     </ScrollContainer>
+
+                     <!-- Air alarms tab -->
+                     <ScrollContainer HorizontalExpand="True"
+                                      Margin="8 8 8 8">
+                            <BoxContainer Name="AirAlarmsContainer"
+                                          Orientation="Vertical"
+                                          VerticalExpand="True"
+                                          HorizontalExpand="True"
+                                          Margin="0 0 0 10"/>
+                     </ScrollContainer>
+
+                     <!-- Fire alarms tab -->
+                     <ScrollContainer HorizontalExpand="True"
+                                      Margin="8 8 8 8">
+                            <BoxContainer Name="FireAlarmsContainer"
+                                          Orientation="Vertical"
+                                          VerticalExpand="True"
+                                          HorizontalExpand="True"
+                                          Margin="0 0 0 10"/>
+                     </ScrollContainer>
+              </TabContainer>
+       </BoxContainer>
+
+       <!-- Status footer -->
+       <PanelContainer StyleClasses="LowDivider"/>
+       <Label Name="StatusLabel"
+              Text="{Loc 'atmospheric-alerts-cartridge-status-ready'}"
+              HorizontalAlignment="Center"
+              Margin="0 5 0 5"/>
 
 </BoxContainer>

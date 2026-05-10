@@ -20,6 +20,7 @@ public sealed partial class AtmosphericAlertsUiFragment : UIFragment
     public override void Setup(BoundUserInterface userInterface, EntityUid? fragmentOwner)
     {
         _ui = new AtmosphericAlertsCartridgeUI();
+        _ui.Setup(fragmentOwner);
     }
 
     public override void UpdateState(BoundUserInterfaceState state)
